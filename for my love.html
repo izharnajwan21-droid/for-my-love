@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Day ❤️❤️❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b6b;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .heart-1 { top: 20px; left: 30px; }
+        .heart-2 { top: 60px; right: 40px; }
+        .heart-3 { bottom: 50px; left: 50px; }
+        .heart-4 { bottom: 30px; right: 60px; }
+        
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .love-message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .love-letter {
+            background: #fff5f5;
+            border-left: 4px solid #ff6b6b;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .interactive-element {
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .heart-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .heart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .heart-btn:active {
+            transform: translateY(0);
+        }
+        
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffecec;
+            border-radius: 10px;
+            animation: fadeIn 1s;
+            text-align: center;
+        }
+        
+        /* Styling untuk multiple gambar: Grid responsif */
+        .hidden-message .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+            justify-items: center;
+        }
+        
+        .hidden-message img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .hidden-message img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Styling untuk Video */
+        .hidden-message video {
+            max-width: 100%;
+            max-height: 300px; /* Sesuaikan ukuran video */
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin: 15px 0; /* Spacing di atas/bawah */
+            display: block; /* Agar centered */
+        }
+        
+        /* Jika pakai iframe YouTube */
+        .hidden-message iframe {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            margin: 15px 0;
+        }
+        
+        .hidden-message p {
+            margin: 0;
+            font-style: italic;
+            color: #ff6b6b;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0.7;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .love-message {
+                font-size: 1rem;
+            }
+            
+            .hidden-message .images-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hidden-message img {
+                max-height: 150px;
+            }
+            
+            .hidden-message video,
+            .hidden-message iframe {
+                max-height: 200px; /* Lebih kecil di mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <div class="heart-decoration heart-1">❤️</div>
+        <div class="heart-decoration heart-2">❤️</div>
+        <div class="heart-decoration heart-3">❤️</div>
+        <div class="heart-decoration heart-4">❤️</div>
+        
+        <h1>Untuk Yang Tersayang</h1>
+        
+        <div class="love-message">
+            <p>Kadang kata-kata tidak cukup untuk mengungkapkan apa yang ada di dalam hati, namun izinkan saya mencoba...</p>
+        </div>
+        
+        <div class="love-letter">
+            <p>Dari semua bintang di langit, kaulah yang paling terang. Dari semua bunga di taman, kaulah yang paling indah. Setiap detik bersamamu adalah anugerah, setiap senyummu adalah cahaya dalam hariku.</p>
+            <p>Terima kasih telah menjadi bagian dari hidup saya, telah mengisi hari-hari dengan makna, dan telah membuat saya mengerti arti cinta yang sesungguhnya.</p>
+        </div>
+        
+        <div class="interactive-element">
+            <button class="heart-btn" onclick="showMessage()">Klik untuk pesan spesial</button>
+            <div id="specialMessage" class="hidden-message">
+                <div class="images-grid">
+                    <img src="WhatsApp Image 2025-10-02 at 13.59.48.jpeg" alt="Foto Spesial 2">
+                    <img src="webcam-toy-photo6.jpg" alt="Foto Spesial 1">
+                    <img src="WhatsApp Image 2025-10-02 at 13.59.49.jpeg" alt="Foto Spesial 3">
+                    <img src="WhatsApp Image 2025-10-02 at 13.59.50.jpeg" alt="Foto Spesial 4">
+                    <video src="WhatsApp Video 2025-10-02 at 22.05.29.mp4" 
+                       autoplay 
+                       loop 
+                       muted 
+                       controls>
+                    </video>
+                    <img src="WhatsApp Image 2025-10-02 at 22.41.05.jpeg" alt="Foto Spesial 4">
+                </div>
+                
+                <p>Aku mencintaimu lebih dari kata-kata bisa ungkapkan. ❤️</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Dibuat dengan ❤️ untuk seseorang yang spesial</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk menampilkan pesan spesial dan mainkan video
+        function showMessage() {
+            const message = document.getElementById('specialMessage');
+            message.style.display = 'block';
+            
+            // Mainkan video jika ada (autoplay + loop sudah di HTML, ini backup)
+            const video = message.querySelector('video');
+            if (video) {
+                video.play().catch(e => {
+                    console.log('Autoplay dicegah (mungkin di mobile):', e);
+                    // Opsional: Tampilkan pesan ke user
+                    // alert('Tap video untuk memutar!');
+                });
+            }
+            
+            // Membuat efek hati berjatuhan (100 hati)
+            createHearts(100);
+        }
+        
+        // Fungsi untuk membuat hati berjatuhan
+        function createHearts(count) {
+            const container = document.getElementById('floatingHearts');
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, 4000);
+            }
+        }
+        
+        // Hati berjatuhan acak
+        setInterval(() => {
+            createHearts(5);
+        }, 1500);
+    </script>
+    
+</body>
+</html>
